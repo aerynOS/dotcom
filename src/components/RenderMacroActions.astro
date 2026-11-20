@@ -23,6 +23,11 @@ interface Props {
         <div>
           <h2 id={name}>%{name}</h2>
           <div>{props.description}</div>
+          {props.command && (
+            <div>
+              <Code title="Expands to" code={props.command.trimEnd()} lang="bash" />
+            </div>
+          )}
           {props.example && (
             <div>
               <Code title="Example usage" code={props.example} lang="bash" frame="terminal" />
