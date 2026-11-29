@@ -250,8 +250,7 @@ description : |
     line numbers, softwrapping, multiple buffers, selecting text by
     holding Shift, search-and-replace with regular expressions, and
     several other conveniences.
-license     :
-    - GPL-3.0-or-later
+license     : GPL-3.0-or-later
 builddeps   :
     - pkgconfig(libmagic)
     - pkgconfig(ncursesw)
