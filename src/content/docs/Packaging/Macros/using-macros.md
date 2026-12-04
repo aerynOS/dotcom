@@ -1,6 +1,6 @@
 ---
 title: 'Using macros'
-lastUpdated: 2026-11-19T19:00:00Z
+lastUpdated: 2026-12-04T19:00:00Z
 description: "How action and definition macros work in a stone.yaml recipe"
 sidebar:
   order: 5
@@ -115,6 +115,7 @@ These are the definitions you will use most often. Paths are shown fully resolve
 | `%(installroot)` | The staging directory for the build | Prefix every path you install to. Files outside it are not packaged. |
 | `%(pkgdir)` | The recipe's `pkg/` directory | Patches, config files, and other files shipped with the recipe. |
 | `%(workdir)` | The unpacked source directory | Referring to the source tree from any step. |
+| `%(buildroot)` | The parent directory of `%(workdir)` | All sources by default unpack/clone to this directory unless specified otherwise using unpackdir/clonedir |
 | `%(sourcedir)` | The directory holding the downloaded upstream sources | Upstreams that are not unpacked automatically. |
 | `%(builddir)` | `aerynos-builddir` | The out-of-tree build directory used by `%cmake`, `%meson`, and `%ninja`. |
 | `%(jobs)` | Number of parallel build jobs | Passing `-j` to tools that are not wrapped by a macro. |
