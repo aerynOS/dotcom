@@ -22,7 +22,7 @@ Updates and bug fixes to **existing** recipes do not need a prior `package: appr
 
 ## One commit per package
 
-aerynOS requires **one commit per package**. Each recipe you add or change is its own commit. Do not combine several packages into one commit, and do not leave multiple commits for the same package.
+aerynOS requires **one commit per package**, so that each commit maps to exactly one package update, both in `git shortlog` and on the build infrastructure. Each recipe you add or change is its own commit. Do not combine several packages into one commit, and do not leave multiple commits for the same package. If you make several changes to one package, such as adding a patch and a default config file, combine them into that package's single commit.
 
 A pull request may still contain several commits when you add a package plus new dependencies — each dependency is one commit:
 

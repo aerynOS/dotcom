@@ -16,6 +16,8 @@ If this is your first time using git or GitHub, start with GitHub's [Get started
 
 aerynOS requires **one commit per package**. Each recipe you add or change gets its own commit.
 
+Each commit maps to exactly one package update: `git shortlog` stays a readable record of what changed, and the build infrastructure, which compares each recipe's manifest against the repository index to decide what to build, sees one complete release per package. It also keeps reviews focused and makes `git bisect` useful.
+
 - Do not combine multiple packages into a single commit.
 - Do not leave multiple commits for the same package in a pull request.
 - A pull request may contain several commits when you add a package plus new dependencies. Each dependency is still its own commit.
@@ -26,7 +28,7 @@ libbar: Add at v2.1.0
 mypackage: Add at v3.4.5
 ```
 
-This keeps reviews focused, makes `git bisect` useful, and keeps the history readable. The same rule applies to updates and fixes: one package, one commit.
+The same rule applies to updates and fixes: one package, one commit. This holds even when the changes feel like separate tasks. For example, adding a stateless patch to `nano` and adding a default `nanorc` are both changes to `nano`, so they go in a single `nano` commit. Describe each change in the commit message body instead of splitting them up.
 
 If you need to change a package after you have already committed it, fold those changes into the existing commit instead of adding a second one. See [Amending an existing package commit](#amending-an-existing-package-commit).
 
