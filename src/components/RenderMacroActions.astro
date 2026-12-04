@@ -1,39 +1,52 @@
 ---
-import yaml from 'yaml';
-import fs from 'node:fs';
-import { Code } from '@astrojs/starlight/components';
-
-// Define props
-const { group, description, example } = Astro.props;
-const contents = fs.readFileSync(`src/assets/macros/actions/${group}.yaml`, 'utf8');
-// Parse the YAML content
-const data = yaml.parse(contents) as any;
+import yaml from "yaml";
+import fs from "node:fs";
+import { Code } from "@astrojs/starlight/components";
 
 interface Props {
   group: string;
-  description: string;
-  example ?: string;
 }
 
+interface MacroAction {
+  description?: string;
+  command?: string;
+  example?: string;
+}
+
+type MacroActionEntry = Record<string, MacroAction>;
+
+interface MacroFile {
+  actions: MacroActionEntry[];
+}
+
+const { group } = Astro.props;
+const contents = fs.readFileSync(
+  `src/assets/macros/actions/${group}.yaml`,
+  "utf8",
+);
+const data = yaml.parse(contents) as MacroFile;
 ---
 
-{data.actions.map(action=>{
-  return Object.entries(action).map(([name, props])=>{
-    return (
+{data.actions.map((action) =>
+  Object.entries(action).map(([name, props]) => (
+    <div>
+      <h2 id={name}>%{name}</h2>
+      <div>{props.description}</div>
+      {props.command && (
         <div>
-          <h2 id={name}>%{name}</h2>
-          <div>{props.description}</div>
-          {props.command && (
-            <div>
-              <Code title="Expands to" code={props.command.trimEnd()} lang="bash" />
-            </div>
-          )}
-          {props.example && (
-            <div>
-              <Code title="Example usage" code={props.example} lang="bash" frame="terminal" />
-            </div>
-          )}
-      </div>
-    )
-  })
-})}
+          <Code title="Expands to" code={props.command.trimEnd()} lang="bash" />
+        </div>
+      )}
+      {props.example && (
+        <div>
+          <Code
+            title="Example usage"
+            code={props.example}
+            lang="bash"
+            frame="terminal"
+          />
+        </div>
+      )}
+    </div>
+  )),
+)}

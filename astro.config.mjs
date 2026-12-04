@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, svgoOptimizer } from "astro/config";
+import { defineConfig } from "astro/config";
 import starlight from '@astrojs/starlight';
 import starlightBlog from 'starlight-blog';
 import mermaid from "astro-mermaid";
