@@ -1,9 +1,9 @@
 ---
 title: 'Niri'
-lastUpdated: 2026-10-02T15:00:00Z
+lastUpdated: 2026-12-05T15:00:00Z
 description: "Install and configure the Niri Wayland compositor"
 sidebar:
-  order: 11
+  order: 12
 license: "CC-BY-SA-4.0"
 copyright: "Copyright © 2026 aerynOS Developers"
 ---

@@ -1,9 +1,9 @@
 ---
 title: COSMIC
-lastUpdated: 2026-10-02T15:00:00Z
+lastUpdated: 2026-12-05T15:00:00Z
 description: COSMIC Desktop
 sidebar:
-  order: 5
+  order: 6
 license: "CC-BY-SA-4.0"
 copyright: "Copyright © 2025 aerynOS Developers"
 ---

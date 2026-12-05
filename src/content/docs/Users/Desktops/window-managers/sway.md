@@ -1,9 +1,9 @@
 ---
 title: 'Sway'
-lastUpdated: 2026-10-02T15:00:00Z
+lastUpdated: 2026-12-05T15:00:00Z
 description: "Install and configure the Sway Wayland compositor"
 sidebar:
-  order: 12
+  order: 13
 license: "CC-BY-SA-4.0"
 copyright: "Copyright © 2025 aerynOS Developers"
 ---
