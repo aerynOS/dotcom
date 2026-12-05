@@ -1,6 +1,6 @@
 ---
 title: Filesystems
-lastUpdated: 2026-10-02T15:00:00Z
+lastUpdated: 2026-12-05T14:37:00Z
 description: Information about filesystem support on aerynOS
 sidebar:
   order: 3
@@ -18,15 +18,15 @@ We currently do not recommend either ext4 or f2fs root partitions, because testi
 
 ### Do you support installing aerynOS on ext4?
 
-We currently **strongly recommend** that you use **xfs** on your root partition for the best experience with moss and aerynOS.
+Yes, but we currently **strongly recommend** that you use **xfs** on your root partition for the best experience with moss and aerynOS.
 
 ### Do you support installing aerynOS on f2fs?
 
-We currently **strongly recommend** that you use **xfs** on your root partition for the best experience with moss and aerynOS.
+Yes, but we currently **strongly recommend** that you use **xfs** on your root partition for the best experience with moss and aerynOS.
 
 ### Do you support installing aerynOS on btrfs?
 
-Not yet
+Yes if you use the experimental installer, but we currently **strongly recommend** that you use **xfs** on your root partition for the best experience with moss and aerynOS.
 
 ### Do you support installing aerynOS on bcachefs?
 
