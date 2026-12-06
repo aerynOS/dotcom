@@ -275,5 +275,5 @@ If you are having issues with your system, you can share your `system-model.kdl`
 This won't be a perfect replication, as the issues could be hardware-related, but it can help reduce troubleshooting time and get you to a resolution faster.
 
 :::danger[Issues with your system-model.kdl document]
-If you have syntax issues with your system-model.kdl document, this can prevent the normal functioning of `moss`. Please double check your sytanx in line with this guide and the official KDL v2 specification. If you have further errors, you can reach out via our [Zulip community](https://aerynos.zulipchat.com/#narrow/channel/543560).
+If you have syntax issues with your system-model.kdl document, this can prevent the normal functioning of `moss`. Please double check your sytanx in line with this guide and the official [KDL v2 specification](https://kdl.dev/spec/). If you have further errors, you can reach out via our [Zulip community](https://aerynos.zulipchat.com/#narrow/channel/543560).
 :::
