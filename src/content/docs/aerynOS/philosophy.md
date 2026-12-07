@@ -24,7 +24,7 @@ In aerynOS, packages are forbidden from containing any files outside of the `/us
 
 In order to enable this, some packages and/or configurations are altered in aerynOS to ensure they can operate in the absence of a user provided configuration. This forces aerynOS to have sane defaults baked in at all levels, and eliminates 3-way merge conflicts on package updates. There are no conflicts, because everything in `/etc` and `/var` directories belongs to the user. In this way, if a user deletes their configuration files located in the `/etc` directory, this will revert the system back to factory defaults.
 
-The stateless Linux concept was originally proposed by Red Hat in 2004 and the idea has continued to evolve from there. aerynOS leans towards the approach developed by Clear Linux, and we are refining it further. For more on why aerynOS is stateless and how it builds on Clear Linux, see [Statelessness](/aerynos/statelessness/).
+The stateless Linux concept was originally proposed by Red Hat in 2004 and the idea has continued to evolve from there. aerynOS leans towards the approach developed by Clear Linux, and we are refining it further. For more on why aerynOS is stateless, see [Statelessness](/aerynos/statelessness/).
 
 However, it might still be necessary to create or update system configuration files in lockstep with package installation. In aerynOS, the only way for files to get created or updated under `/etc` or `/var` during package installation is via package "triggers". Triggers are small scripts that are run at the tail end of package installation. aerynOS supports two forms of package triggers: Transaction scope triggers and System scope triggers.
 

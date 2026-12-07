@@ -31,17 +31,9 @@ Packages in aerynOS are **forbidden from shipping files outside `/usr`**. Softwa
 
 ## Where the idea comes from
 
-Red Hat first proposed the idea of a "stateless Linux" in 2004. Several projects have explored it since. The most complete version ran in **Clear Linux OS**, Intel's performance-focused distribution. Members of the aerynOS team worked on and with Clear Linux and Solus. aerynOS follows the Clear Linux model closely, and we keep refining it.
+Red Hat first proposed a "stateless Linux" in 2004. The idea was developed most fully in Clear Linux OS, which is where aerynOS took many of its ideas from, and we keep refining them. Other projects have since taken up similar ideas, often called a "hermetic `/usr`".
 
-Clear Linux stated the goal as an OS that "functions without excessive user configuration or customization". Its rules will look familiar:
-
-- `/usr` was managed by the OS, and any file you wrote there could be removed by the next update.
-- `/etc`, `/var`, `/opt`, `/home` and `/usr/local` belonged to the user.
-- Shipped defaults lived in `/usr/share/defaults` and served as templates. To customise a program, you copied its default into `/etc` and edited the copy.
-- User configuration was meant to hold "the minimal set of desired changes", and to rely on the defaults for everything else.
-- Since the OS never touched `/etc` or `/var`, deleting them returned the system to how it was just after installation.
-
-Intel discontinued Clear Linux in 2025. Its [stateless documentation](https://clearlinux.github.io/clear-linux-documentation/guides/clear/stateless.html) is still available as an archive and is worth reading for background. Other projects have since taken up similar ideas, often called a "hermetic `/usr`".
+This page covers everything you need to understand statelessness in aerynOS. For extra background, see the [Clear Linux stateless guide](https://github.com/clearlinux/clear-linux-documentation/blob/master/source/guides/clear/stateless.rst) in the archived Clear Linux documentation repository on GitHub.
 
 ## Why aerynOS is stateless
 
@@ -76,14 +68,46 @@ The software falls back to the default in `/usr/share/defaults`, which is always
 
 A package that has to run with an empty `/etc` needs defaults that work out of the box. Statelessness makes us check and fix the defaults of every package we ship, rather than relying on each user to edit a config file after install.
 
-## How aerynOS builds on the Clear Linux model
+## How aerynOS does it
 
-aerynOS keeps the core rules of the Clear Linux approach and goes further in a few areas:
+A few parts of the aerynOS design go beyond simply keeping packages in `/usr`:
 
-- **Atomic `/usr`.** Clear Linux updated `/usr` in place with `swupd`. aerynOS builds each `/usr` as a complete, separate tree and swaps it in atomically, keeping earlier trees for rollback and for booting into older states.
+- **Atomic `/usr`.** Rather than updating `/usr` in place, `moss` builds each `/usr` as a complete, separate tree and swaps it in atomically, keeping earlier trees for rollback and for booting into older states.
 - **Triggers instead of package scripts.** Packages cannot write to `/etc` or `/var` directly. When system files do need generating, `moss` runs triggers: transaction triggers in an isolated container that can only change the new `/usr` tree, and a small set of system triggers (for tools like `systemd-tmpfiles` and `systemd-sysusers`) that run after the transaction succeeds.
 - **System accounts without `/etc/passwd` edits.** Packages define their users and groups through systemd `userdb` drop-ins in `/usr`, and fall back to `sysusers.d` only where needed. The long-term goal is to stop needing `/etc/passwd` and `/etc/group` altogether. See [System Accounts](/packaging/recipes/system-accounts/).
-- **Prefer drop-ins to copies.** Where software supports drop-in directories, such as `/etc/ssh/sshd_config.d` or `/etc/sudoers.d`, use them rather than copying a whole default file into `/etc`. A full copy freezes every setting at the time you copied it, so you miss later improvements to the defaults. A drop-in holds only the lines you changed.
+
+## Changing configuration
+
+To change how a program behaves, put your change in `/etc`. The OS never writes there, so your change lasts through every update. There are two ways to do this.
+
+### Use a drop-in, where the software supports it
+
+Many programs read extra snippets from a `.d` directory, such as `/etc/sudoers.d` or `/etc/pam.d`. Create the directory if it does not exist and add a file that holds only the settings you want to change:
+
+```bash
+sudo mkdir -p /etc/sudoers.d
+sudoedit /etc/sudoers.d/10-local
+```
+
+The program reads its defaults from `/usr/share/defaults` first, then applies your snippet on top.
+
+### Otherwise, copy the default and edit it
+
+If the program has no drop-in support, copy its default from `/usr/share/defaults` into the matching place under `/etc` and edit the copy:
+
+```bash
+sudo mkdir -p /etc/<program>
+sudo cp /usr/share/defaults/<program>/<file> /etc/<program>/
+sudoedit /etc/<program>/<file>
+```
+
+Your copy now replaces the default completely.
+
+### Why drop-ins are better
+
+A full copy fixes every setting at the moment you copied it. When a later update improves the default, your copy will not pick up the change. A drop-in holds only the lines you changed, so you keep getting the rest of the defaults as they are updated. Keep your changes as small as you can, and let the defaults handle everything else.
+
+To undo either kind of change, delete your file from `/etc`. The program falls back to the default.
 
 ## Trade-offs
 
