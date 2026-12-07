@@ -3,7 +3,7 @@ title: Contributing
 lastUpdated: 2026-10-02T15:00:00Z
 description: Contributing to aerynOS
 sidebar:
-  order: 4
+  order: 5
 license: "CC-BY-SA-4.0"
 copyright: "Copyright © 2025 aerynOS Developers"
 ---
