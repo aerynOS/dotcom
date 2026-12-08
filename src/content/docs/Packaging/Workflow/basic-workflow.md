@@ -75,7 +75,7 @@ boulder profile add \
   local-x86_64
 ```
 
-Once the profile has been aded, check `boulder profile list` again
+Once the profile has been added, check `boulder profile list` again
 
 ```bash title="Check boulder profile list again"
 boulder profile list
@@ -142,7 +142,7 @@ sudo moss repo add volatile https://cdn.aerynos.dev --root-index channel=main,ve
 sudo moss repo add local file://${HOME}/.cache/local_repo/x86_64/stone.index -p 100
 ```
 
-Once the the repositories have been aded, check `moss repo list` again
+Once the the repositories have been added, check `moss repo list` again
 
 ```bash title="Check moss repo list again"
 moss repo list
