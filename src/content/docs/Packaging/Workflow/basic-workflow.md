@@ -13,11 +13,11 @@ Once the [prerequisites](/packaging/workflow/prerequisites/) have been handled, 
 
 ## Understanding moss-format repositories
 
-When building and testing packages locally, boulder (and moss) can be configured to consult a local moss-format repository containing moss-format `.stone` packages and a `stone.index` local repository index.
+When building and testing packages locally, `boulder` (and `moss`) can be configured to consult a local moss-format repository containing moss-format `.stone` packages and a `stone.index` local repository index.
 
 ### `stone.index` files
 
-The `stone.index` file is what both moss and boulder consult when they check which packages are available to be installed into moss-maintained system roots.
+The `stone.index` file is what both `moss` and `boulder` consult when they check which packages are available to be installed into moss-maintained system roots.
 
 Adding a moss-format repository is as simple as registering a new location from where to fetch `stone.index` files, which will be shown in detail later on this page.
 
@@ -25,7 +25,7 @@ Adding a moss-format repository is as simple as registering a new location from 
 
 Every time a package is built, `boulder` calls out to `moss` to have it construct a pristine build root directory (called a 'buildroot') with the necessary package build prerequisites installed.
 
-The packages in this buildroot are resolved from one or more moss `stone.index` files, sorted in descending priority, such that the highest priority repository "wins" when package providers are resolved.
+The packages in this buildroot are resolved from one or more `moss` `stone.index` files, sorted in descending priority, such that the highest priority repository "wins" when package providers are resolved.
 
 The lowest priority repository will typically be the official aerynOS upstream package repository.
 
@@ -38,8 +38,7 @@ The next section deals with how to create and register a higher priority local m
 
 After the helper script has been activated in `bash`, open a new tab or a new terminal, and execute the following commands:
 
-```bash
-# create a new tab or open a new terminal
+```bash title="Create a local repository in a new terminal"
 gotoaosrepo
 just create-local
 just index-local
@@ -48,31 +47,48 @@ just index-local
 The `just create-local` invocation will set up an empty `~/.cache/local_repo/x86_64/` directory, and the `just index-local` invocation will create a `stone.index` file for the directory.
 
 
-### Making boulder use the local repository
+### Making `boulder` use the local repository
 
-Boulder will need to have its list of "build profiles" be updated before it will consult the `~/.cache/local_repo/x86_64/stone.index` moss-format repository index created above:
+`boulder` will need to have its list of "build profiles" be updated before it will consult the `~/.cache/local_repo/x86_64/stone.index` moss-format repository index created above:
 
-```bash
+```bash title="Check boulder profile list"
 boulder profile list
-# output
-# default-x86_64:
-#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+```
 
+The output should look as follows:
 
-# add new local-x86_64 build profile
-# note: ${HOME} will be replaced by the actual home directory of the user
-#       invoking the command. In the example below, ${HOME} = /home/live
+```bash title="Output of boulder profile list"
+default-x86_64:
+ - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+```
+
+We will add new local-x86_64 build profile.
+
+:::note[Note on ${HOME}]
+${HOME} will be replaced by the actual home directory of the user invoking the command. In the example below, ${HOME} = `/home/live`
+:::
+
+```bash title="Check boulder profile list"
 boulder profile add \
   --repo name=volatile,base-uri=https://cdn.aerynos.dev,version=stream/volatile,priority=0 \
   --repo name=local,uri=file://${HOME}/.cache/local_repo/x86_64/stone.index,priority=100 \
   local-x86_64
+```
+
+Once the profile has been aded, check `boulder profile list` again
+
+```bash title="Check boulder profile list again"
 boulder profile list
-# output
-# default-x86_64:
-#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
-# local-x86_64:
-#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
-#  - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
+```
+
+The output should now look as follows with the additional `boulder` profile:
+
+```bash title="Output of boulder profile list"
+default-x86_64:
+ - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+local-x86_64:
+ - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+ - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
 ```
 
 Behind the scenes, `boulder` builds and saves an appropriately named build profile to `~/.config/boulder/profile.d/`.
@@ -104,22 +120,40 @@ local-x86_64 {
 
 Listing and adding moss-format repositories containing stone.index files is done as follows:
 
-
-```bash
+```bash title="Check moss repo list"
 moss repo list
-# output
-#  - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
-# add repositories
-# note: ${HOME} will be replaced by the actual home directory of the user
-#       invoking the command. In the example below, ${HOME} = /home/live"
+```
+
+The output should have the aerynOS unstable repository:
+
+```bash title="Output of moss repo list"
+ - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
+```
+
+Next, add the additional repositories:
+
+:::note[Note on ${HOME}]
+${HOME} will be replaced by the actual home directory of the user invoking the command. In the example below, ${HOME} = `/home/live`
+:::
+
+```bash title="Add new repositories to moss"
 sudo moss repo add unstable https://cdn.aerynos.dev --root-index channel=main,version=stream/unstable -p 0
 sudo moss repo add volatile https://cdn.aerynos.dev --root-index channel=main,version=stream/volatile -p 10
 sudo moss repo add local file://${HOME}/.cache/local_repo/x86_64/stone.index -p 100
+```
+
+Once the the repositories have been aded, check `moss repo list` again
+
+```bash title="Check moss repo list again"
 moss repo list
-# output
-#  - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
-#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10]
-#  - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
+```
+
+The output should now look as follows with the additional repositories:
+
+```bash title="Output of moss repo list"
+ - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
+ - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10]
+ - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
 ```
 
 
@@ -147,7 +181,7 @@ moss repo list
 
 #### Enabling moss-format repositories
 
-However, when testing locally built packages, they _must_ be built against the `local-x86_64` boulder build profile, which in turns relies on the `volatile` repository via the boulder `local-x86_64` build profile.
+However, when testing locally built packages, they _must_ be built against the `local-x86_64` `boulder` build profile, which in turns relies on the `volatile` repository via the `boulder` `local-x86_64` build profile.
 
 Hence, when testing locally built packages, you may need to _**temporarily**_ enable the `volatile` repository for moss to resolve from.
 
