@@ -55,8 +55,8 @@ Boulder will need to have its list of "build profiles" be updated before it will
 ```bash
 boulder profile list
 # output
-default-x86_64:
- - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+# default-x86_64:
+#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
 
 
 # add new local-x86_64 build profile
@@ -68,11 +68,11 @@ boulder profile add \
   local-x86_64
 boulder profile list
 # output
-default-x86_64:
- - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
-local-x86_64:
- - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
- - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
+# default-x86_64:
+#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+# local-x86_64:
+#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [0]
+#  - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
 ```
 
 Behind the scenes, `boulder` builds and saves an appropriately named build profile to `~/.config/boulder/profile.d/`.
@@ -108,7 +108,7 @@ Listing and adding moss-format repositories containing stone.index files is done
 ```bash
 moss repo list
 # output
- - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
+#  - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
 # add repositories
 # note: ${HOME} will be replaced by the actual home directory of the user
 #       invoking the command. In the example below, ${HOME} = /home/live"
@@ -117,9 +117,9 @@ sudo moss repo add volatile https://cdn.aerynos.dev --root-index channel=main,ve
 sudo moss repo add local file://${HOME}/.cache/local_repo/x86_64/stone.index -p 100
 moss repo list
 # output
- - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
- - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10]
- - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
+#  - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
+#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10]
+#  - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100]
 ```
 
 
@@ -139,9 +139,9 @@ sudo moss repo disable volatile
 sudo moss repo disable local
 moss repo list
 # output
- - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
- - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10] (disabled)
- - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100] (disabled)
+#  - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
+#  - volatile = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10] (disabled)
+#  - local = file:///home/live/.cache/local_repo/x86_64/stone.index [100] (disabled)
 ```
 
 
@@ -156,9 +156,9 @@ sudo moss repo enable volatile
 sudo moss repo enable local
 moss repo list
 # output
- - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
- - volatile-stream = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10] (disabled)
- - local-x86_64 = file:///home/live/.cache/local_repo/x86_64/stone.index [100] (disabled)
+#  - unstable = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/unstable, arch=x86_64) [0]
+#  - volatile-stream = (base-uri=https://cdn.aerynos.dev/, channel=main, version=stream/volatile, arch=x86_64) [10] (disabled)
+#  - local-x86_64 = file:///home/live/.cache/local_repo/x86_64/stone.index [100] (disabled)
 ```
 
 
