@@ -47,14 +47,14 @@ If packages could write anywhere, a rollback would need to undo changes scattere
 
 **You can see what you changed.** On aerynOS, a file in `/etc` exists because someone chose to put it there. Listing `/etc` gives you a short and accurate picture of how this machine differs from a stock install. This makes systems easier to audit, back up, debug and reproduce on another machine.
 
-**Easy return to defaults.** Since shipped defaults are always in `/usr`, undoing a change is as simple as deleting your override:
+**Easy return to defaults.** Since shipped defaults are always in `/usr`, undoing a change is as simple as deleting your override. For example:
 
 ```bash
 # Stop overriding the SSH daemon configuration
 sudo rm /etc/ssh/sshd_config
 ```
 
-The software falls back to the default in `/usr/share/defaults`, which is always there and always matches the installed version.
+The software then falls back to the default in `/usr/share/defaults`, which is always there and always matches the installed version.
 
 **Sane defaults, everywhere.** A package that has to run with an empty `/etc` needs defaults that work out of the box. Statelessness makes us check and fix the defaults of every package we ship, rather than relying on each user to edit a config file after install.
 
@@ -105,7 +105,7 @@ Statelessness is not free:
 
 - **Patching upstream software.** Many programs expect their config in `/etc` and fail without it. Packagers sometimes need to patch software, or set build options, to make it read defaults from `/usr/share/defaults` or to work with no config at all.
 - **Defaults are not where you might expect.** If you are used to editing files in `/etc` directly, it can be surprising to find `/etc/ssh` missing on a fresh install. The defaults are in `/usr/share/defaults/ssh`, and [Configuration Locations](/users/system-management/configuration-locations/) explains where to look.
-- **Do not edit `/usr`.** Changes made under `/usr` are not kept. The next `moss` transaction replaces the whole tree. Put local software in `/usr/local` or `/opt`, and configuration in `/etc`.
+- **Do not edit `/usr` directly.** Changes made under `/usr` are not kept. The next `moss` transaction replaces the whole tree. To change configuration, override it in `/etc`. To add your own software, use `/opt` or `/usr/local` (a symlink to `/var/local`, so it is kept across updates). Anything that has to live in `/usr` itself needs to be [packaged](/packaging/workflow/) and installed with `moss`.
 - **A full reset is not yet one command.** In principle, removing everything in `/etc` and `/var` would reset the OS. In practice, files like `/etc/fstab`, `/etc/machine-id`, `/etc/passwd` and your user accounts still live in `/etc` today, so do not wipe it. Reset individual programs by removing their overrides instead.
 
 ## For packagers
@@ -113,7 +113,7 @@ Statelessness is not free:
 If you are writing a recipe for aerynOS:
 
 - Install nothing outside `/usr`. Use the `%(vendordir)` macro (`/usr/share/defaults`) for default configuration. See [Using Macros](/packaging/macros/using-macros/).
-- Make sure the software runs with an empty `/etc`. If it does not, patch it or add a default to `%(vendordir)`.
+- Make sure the software runs with an empty `/etc`. If it does not, patch it or add a default, usually under `%(vendordir)/<program>`.
 - Use `userdb` or `sysusers.d` for system accounts, and `tmpfiles.d` for files and directories that must exist in `/etc` or `/var`, rather than creating them in a script.
 
 ## See also
