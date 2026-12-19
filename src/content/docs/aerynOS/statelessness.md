@@ -37,25 +37,17 @@ This page covers everything you need to understand statelessness in aerynOS. For
 
 ## Why aerynOS is stateless
 
-### No more merge conflicts on update
-
-On a traditional distribution, when a package updates a config file you have edited, the package manager has to choose. It can overwrite your changes, keep your file and drop the new default somewhere like `.rpmnew` or `.pacnew`, or stop and ask you mid-update. Each choice leaves you with a 3-way merge to sort out by hand, often long after the update ran.
+**No more merge conflicts on update.** On a traditional distribution, packages and administrators edit the same files in `/etc`. When an update ships a new version of a file you've changed, one side loses: either your edits get overwritten, or the new default is set aside for you to reconcile by hand, usually long after the update ran.
 
 aerynOS has none of this. Packages only update files in `/usr`, and your files in `/etc` are never touched. There is nothing to merge, because the OS and you never write to the same file.
 
-### Atomic updates and rollbacks
-
-Statelessness is what makes `moss`'s design possible. Every file the OS owns is under `/usr`, so a complete system state is just a `/usr` tree. `moss` builds a new tree from its content addressable store and swaps it into place in a single atomic operation. Rolling back means swapping an older tree back in.
+**Atomic updates and rollbacks.** Statelessness is what makes `moss`'s design possible. Every file the OS owns is under `/usr`, so a complete system state is just a `/usr` tree. `moss` builds a new tree from its content addressable store and swaps it into place in a single atomic operation. Rolling back means swapping an older tree back in.
 
 If packages could write anywhere, a rollback would need to undo changes scattered across the filesystem, and it would risk throwing away your configuration along with the OS. Since the OS and your state are kept apart, `moss` can move between OS versions freely and leave your configuration as it is. See [Philosophy](/aerynos/philosophy/#atomic-updates) for more on how this works.
 
-### You can see what you changed
+**You can see what you changed.** On aerynOS, a file in `/etc` exists because someone chose to put it there. Listing `/etc` gives you a short and accurate picture of how this machine differs from a stock install. This makes systems easier to audit, back up, debug and reproduce on another machine.
 
-On aerynOS, a file in `/etc` exists because someone chose to put it there. Listing `/etc` gives you a short and accurate picture of how this machine differs from a stock install. This makes systems easier to audit, back up, debug and reproduce on another machine.
-
-### Easy return to defaults
-
-Since shipped defaults are always in `/usr`, undoing a change is as simple as deleting your override:
+**Easy return to defaults.** Since shipped defaults are always in `/usr`, undoing a change is as simple as deleting your override:
 
 ```bash
 # Stop overriding the SSH daemon configuration
@@ -64,9 +56,7 @@ sudo rm /etc/ssh/sshd_config
 
 The software falls back to the default in `/usr/share/defaults`, which is always there and always matches the installed version.
 
-### Sane defaults, everywhere
-
-A package that has to run with an empty `/etc` needs defaults that work out of the box. Statelessness makes us check and fix the defaults of every package we ship, rather than relying on each user to edit a config file after install.
+**Sane defaults, everywhere.** A package that has to run with an empty `/etc` needs defaults that work out of the box. Statelessness makes us check and fix the defaults of every package we ship, rather than relying on each user to edit a config file after install.
 
 ## How aerynOS does it
 
