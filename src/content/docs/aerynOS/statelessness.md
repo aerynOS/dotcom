@@ -105,7 +105,7 @@ Statelessness is not free:
 
 - **Patching upstream software.** Many programs expect their config in `/etc` and fail without it. Packagers sometimes need to patch software, or set build options, to make it read defaults from `/usr/share/defaults` or to work with no config at all.
 - **Defaults are not where you might expect.** If you are used to editing files in `/etc` directly, it can be surprising to find `/etc/ssh` missing on a fresh install. The defaults are in `/usr/share/defaults/ssh`, and [Configuration Locations](/users/system-management/configuration-locations/) explains where to look.
-- **Do not edit `/usr` directly.** Changes made under `/usr` are not kept. The next `moss` transaction replaces the whole tree. To change configuration, override it in `/etc`. To add your own software, use `/opt` or `/usr/local` (a symlink to `/var/local`, so it is kept across updates). Anything that has to live in `/usr` itself needs to be [packaged](/packaging/workflow/) and installed with `moss`.
+- **`/usr` is managed by `moss`.** Each `moss` transaction replaces the whole tree, so changes made there by hand are not kept. To change configuration, override it in `/etc`. To add your own software, use `/opt` or `/usr/local` (a symlink to `/var/local`, so it is kept across updates). Anything that has to live in `/usr` itself needs to be [packaged](/packaging/workflow/) and installed with `moss`.
 - **A full reset is not yet one command.** In principle, removing everything in `/etc` and `/var` would reset the OS. In practice, files like `/etc/fstab`, `/etc/machine-id`, `/etc/passwd` and your user accounts still live in `/etc` today, so do not wipe it. Reset individual programs by removing their overrides instead.
 
 ## For packagers
